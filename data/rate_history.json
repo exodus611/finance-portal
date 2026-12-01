@@ -1,12 +1,8 @@
 {
   "source_ru": "Банк Израиля (SDMX): середина коридора депозитного и кредитного окон",
   "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "monthly": [
-    {
-      "period": "2024-12",
-      "rate": 4.5
-    },
     {
       "period": "2025-01",
       "rate": 4.5
@@ -97,6 +93,10 @@
     },
     {
       "period": "2026-11",
+      "rate": 3.25
+    },
+    {
+      "period": "2026-12",
       "rate": 3.25
     }
   ]
