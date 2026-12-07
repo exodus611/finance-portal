@@ -1,4 +1,23 @@
+# ShekelPRO — search and AI crawlers are welcome; please start from the sitemap.
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: YandexBot
 Allow: /
 
 Sitemap: https://exodus611.github.io/finance-portal/sitemap.xml

@@ -1,0 +1,37 @@
+# ShekelPRO
+
+> ShekelPRO is a free personal-finance portal for Israel, published in Russian, English and French. It offers 32 interactive calculators (salary brutto-netto, mortgage/mashkanta, Bituach Leumi benefits, pensions, taxes, car and housing costs), a live economic dashboard (Bank of Israel key rate, CPI/madad, exchange rates, fuel prices, minimum and average wages), the official Bituach Leumi payment-date calendar, and Cyber Shield — an automatically updated archive of fraud warnings from Israel's National Cyber Directorate with protection guides. No registration, no fees; data is refreshed daily by bots from official sources (Bank of Israel, btl.gov.il, Israel National Cyber Directorate).
+
+## Homepages
+
+- [ShekelPRO — финансы Израиля (Русский)](https://exodus611.github.io/finance-portal/): calculators, live dashboard, Bituach Leumi payment dates, Cyber Shield
+- [ShekelPRO — Israel personal finance (English)](https://exodus611.github.io/finance-portal/en/): the full portal in English
+- [ShekelPRO — finances en Israël (Français)](https://exodus611.github.io/finance-portal/fr/): le portail complet en français
+
+## Most popular calculators
+
+- [Калькулятор зарплаты брутто-нетто](https://exodus611.github.io/finance-portal/salary.html): Israeli salary after income tax, Bituach Leumi and health tax, with credits (nekudot zikuy)
+- [Машканта — ипотечный калькулятор](https://exodus611.github.io/finance-portal/mashkanta.html): mortgage payments, prime-linked tracks, total overpayment
+- [Маанак авода](https://exodus611.github.io/finance-portal/maanak-avoda.html): earned-income grant (negative income tax) eligibility and amount
+- [Дмей автала — пособие по безработице](https://exodus611.github.io/finance-portal/avtala.html): unemployment benefit estimate
+- [Пенсионные накопления](https://exodus611.github.io/finance-portal/pension-calc.html): pension savings projection and pension gap analysis
+- [Керен хиштальмут](https://exodus611.github.io/finance-portal/keren-hishtalmut.html): study-fund (keren hishtalmut) growth and tax-free withdrawal
+- [Даты выплат Битуах Леуми](https://exodus611.github.io/finance-portal/payments.html): official monthly payment calendar — child allowances, old-age, disability, unemployment (never on Shabbat; dates verified against btl.gov.il)
+
+## Live data and protection
+
+- [Экономика Израиля сегодня](https://exodus611.github.io/finance-portal/tablo.html): Bank of Israel rate, madad (CPI), USD/EUR rates, petrol price, minimum wage — updated twice a day
+- [Киберщит](https://exodus611.github.io/finance-portal/cyber.html): archive of official fraud warnings (SMS phishing, fake GOV.IL messages, voice scams) with step-by-step protection guides
+- [Проверка специалиста](https://exodus611.github.io/finance-portal/proverka-specialista.html): how to verify an Israeli financial specialist's licence before trusting them with money
+- [Словарь финансовых терминов](https://exodus611.github.io/finance-portal/slovar.html): Israeli finance terms explained in plain words
+
+## Open data (JSON, updated automatically)
+
+- [data/tablo.json](https://exodus611.github.io/finance-portal/data/tablo.json): current Bank of Israel rate, CPI, exchange rates, fuel, wages
+- [data/payments.json](https://exodus611.github.io/finance-portal/data/payments.json): Bituach Leumi payment dates for the current month
+- [data/scams.json](https://exodus611.github.io/finance-portal/data/scams.json): fraud-warning archive (Russian, with English/French translations in data/scams_i18n.json)
+
+## Optional
+
+- [About ShekelPRO](https://exodus611.github.io/finance-portal/en/about.html): what the project is and how the data is maintained
+- [Changelog](https://exodus611.github.io/finance-portal/en/changelog.html): what changed on the site and when
