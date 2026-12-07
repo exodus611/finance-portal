@@ -283,9 +283,9 @@ const TABLO = [
     name:{ ru:'Средняя зарплата', fr:'Salaire moyen', en:'Average wage' },
     val:{ ru:'14 515<small> ₪</small>', fr:'14 515<small> ₪</small>', en:'14,515<small> ₪</small>' },
     note:{ ru:'ЦСУ · сентябрь 2026 · оценка', fr:'ICBS · septembre 2026 · estimation', en:'CBS · Sep 2026 · estimate' }, trend:'▲ +3.8%' },
-  { icon:'fuel', up:true, spark:[6.9,7.0,7.05,7.15,7.2,7.31,7.35,7.85],
+  { icon:'fuel', up:true, spark:[6.9,7.0,7.05,7.15,7.2,7.31,7.35,7.61],
     name:{ ru:'Бензин 95', fr:'Essence 95', en:'Petrol 95' },
-    val:{ ru:'7,85<small> ₪</small>', fr:'7,85<small> ₪</small>', en:'7.85<small> ₪</small>' },
+    val:{ ru:'7,61<small> ₪</small>', fr:'7,61<small> ₪</small>', en:'7.61<small> ₪</small>' },
     note:{ ru:'+0,50 ₪ с 05.11', fr:'+0,50 ₪ depuis le 05.11', en:'+0.50 ₪ since Nov 5' }, trend:'▲ 6.8%' },
   { icon:'home', up:true, spark:[4700,4740,4780,4800,4840,4870,4900,4919],
     name:{ ru:'Аренда 3-комн.', fr:'Loyer 3 pièces', en:'3-room rent' },
@@ -359,7 +359,7 @@ const CALCS = [
 const SOLUTIONS = [
   { tag:'up', icon:'fuel', date:'05.11.2026', link:'benzin.html',
     tagText:{ ru:'БЕНЗИН +6.8%', fr:'ESSENCE +6.8%', en:'PETROL +6.8%' },
-    t:{ ru:'Бензин 95 — 7,85 ₪ за литр', fr:'Essence 95 — 7,85 ₪ le litre', en:'Petrol 95 — ₪7.85 a litre' },
+    t:{ ru:'Бензин 95 — 7,61 ₪ за литр', fr:'Essence 95 — 7,61 ₪ le litre', en:'Petrol 95 — ₪7.61 a litre' },
     p:{ ru:'С 5 ноября литр подорожал на 0,50 ₪. Пересмотр цены — в начале каждого месяца. Доля государства в цене литра — около 56% (4,43 ₪).', fr:'Depuis le 5 novembre, le litre a grimpé de 0,50 ₪. Révision du prix au début de chaque mois. L’État prélève environ 56 % du prix (4,43 ₪).', en:'Since Nov 5 a litre costs ₪0.50 more. The price resets at the start of each month. The state’s share is about 56% of the price (₪4.43).' },
     linkText:{ ru:'Разбор цены →', fr:'Décryptage du prix →', en:'Price breakdown →' } },
   { tag:'info', icon:'pie', date:{ ru:'ЦСУ Израиля', fr:'ICBS', en:'CBS Israel' }, link:'tablo.html',
@@ -389,7 +389,7 @@ const TICKER = [
   { icon:'euro', v:'3,56 ₪', cls:'up', d:{ ru:'▲ 0.1%', fr:'▲ 0.1 %', en:'▲ 0.1%' }, n:{ ru:'EUR/₪', fr:'EUR/₪', en:'EUR/₪' } },
   { icon:'wallet', v:{ ru:'6 444 ₪', fr:'6 444 ₪', en:'6,444 ₪' }, cls:'', d:null, n:{ ru:'Минимальная зарплата', fr:'Salaire minimum', en:'Minimum wage' } },
   { icon:'briefcase', v:{ ru:'14 515 ₪', fr:'14 515 ₪', en:'14,515 ₪' }, cls:'up', d:{ ru:'▲ 3.8%', fr:'▲ 3.8 %', en:'▲ 3.8%' }, n:{ ru:'Средняя зарплата', fr:'Salaire moyen', en:'Average wage' } },
-  { icon:'fuel', v:{ ru:'7,85 ₪', fr:'7,85 ₪', en:'7.85 ₪' }, cls:'up', d:{ ru:'▲ 6.8%', fr:'▲ 6.8 %', en:'▲ 6.8%' }, n:{ ru:'Бензин 95', fr:'Essence 95', en:'Petrol 95' } },
+  { icon:'fuel', v:{ ru:'7,61 ₪', fr:'7,61 ₪', en:'7.61 ₪' }, cls:'up', d:{ ru:'▲ 6.8%', fr:'▲ 6.8 %', en:'▲ 6.8%' }, n:{ ru:'Бензин 95', fr:'Essence 95', en:'Petrol 95' } },
   { icon:'home', v:{ ru:'4 919 ₪', fr:'4 919 ₪', en:'4,919 ₪' }, cls:'up', d:{ ru:'▲ 4.3%', fr:'▲ 4.3 %', en:'▲ 4.3%' }, n:{ ru:'Аренда 3-комн.', fr:'Loyer 3 pièces', en:'3-room rent' } },
   { icon:'bell', v:{ ru:'сегодня', fr:'aujourd’hui', en:'today' }, cls:'info', d:null, n:{ ru:'Кицбат йеладим — выплата', fr:'Kitsbat yeladim — versement', en:'Child allowance — paid' } }
 ];
@@ -944,8 +944,8 @@ function renderCalcs(){
   if (cc) cc.innerHTML = L('calc_count').replace('{n}', CALCS.length);
   observeReveals();
 }
-let RATE_24 = [4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.25,4.25,4.0,4.0,4.0,4.0,3.75,3.75,3.5,3.5,3.25,3.25,3.25];
-let RATE_24_LABELS = ['2024-12','2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];
+let RATE_24 = [4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.25,4.25,4,4,4,4,3.75,3.75,3.5,3.5,3.25,3.25,3.25,3.25];
+let RATE_24_LABELS = ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
 function renderRateChart(){
   const box = $('#rateChart'); if (!box) return;
   const W = 600, H = 150, PADL = 30, PADR = 12, PADT = 10, PADB = 20;

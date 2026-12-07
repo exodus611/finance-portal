@@ -1,6 +1,21 @@
 {
- "_comment": "EN/FR translations for scams.json warnings (t=title, s=summary, n=what to notice), keyed by warning id; todo_en/todo_fr translate what_not_to_do lists keyed by the joined Russian list. New bot warnings fall back to Russian until translated. Maintained manually; coverage guarded by scripts/test_cyber.py.",
+ "_comment": "EN/FR translations for scams.json warnings (t=title, s=summary, n=what to notice), keyed by warning id; todo_en/todo_fr translate what_not_to_do lists keyed by the joined Russian list. scripts/update_scams.py auto-fills missing EN/FR translations with machine translation on every run (existing translations are never overwritten); hand-written translations may replace machine ones later. Coverage guarded by scripts/test_cyber.py.",
  "en": {
+  "453": {
+   "t": "Israel's National Cyber Directorate speeds up preparations for the post-quantum era",
+   "s": "Israel's National Cyber Directorate calls on organisations to accelerate the transition to post-quantum encryption, as advances in AI could speed up the breaking of existing systems. The threat is not immediate, but preparation is required.",
+   "n": "This is an official post by a government body, not a scam message. Still, be wary if you receive this text from an unknown source: fraudsters can forge official appeals, adding links to phishing sites or demanding urgent action (for example, following a link to 'update your encryption'). Signs of a fake: the sender's domain does not match the official gov.il domain, attachments or links asking for personal data, calls for immediate action without verification. The genuine message contains no links and asks nothing of the recipient beyond reading it."
+  },
+  "451": {
+   "t": "Hamas shows different photos in Israel and worldwide: how propaganda uses your searches",
+   "s": "A podcast by Israel's National Cyber Directorate explains how Hamas deliberately selects different images for Israeli and international audiences, while people searching for information unwittingly help spread these messages. It also discusses how trust in real footage suffers once fakes are exposed.",
+   "n": "This warning is not about classic phishing or fraud but about information and psychological manipulation: Hamas uses different visual material for different audiences to shape perception. Be alert: when searching for war news you may unknowingly share content that was specially selected for distribution. Signs: the same events presented differently in Israeli and foreign feeds, emotional photos without context, calls to share footage. Remember too that after fakes are exposed, distrust of genuine evidence can grow — that is also part of the manipulation."
+  },
+  "450": {
+   "t": "Israel's National Cyber Directorate: fraudsters impersonate the police and spread a malicious app",
+   "s": "Fraudsters send WhatsApp messages posing as the police about an alleged fine and, under threat of sanctions, persuade people to install a malicious Android app — to pay, view 'evidence' or file an appeal. Installing it can lead to theft of personal data and access to accounts.",
+   "n": "The first red flag is that a fine notice arrives via WhatsApp rather than by official letter or through the government portal. Fraudsters apply pressure with threats of sanctions and demand you install an Android APK file — official government services are never distributed this way. The link downloads the app bypassing the official store, while the police emblem and addressing you by name only imitate officialdom and prove nothing. The lures — 'pay', 'view the evidence' or 'appeal' — are designed to push you into installing malware."
+  },
   "449": {
    "t": "Not a fraud alert: a podcast post with an NSO co-founder",
    "s": "This is an official post by Israel's National Cyber Directorate announcing a podcast with an NSO co-founder, not a fraud warning. It discusses Pegasus, responsibility for technology and cyber defence.",
@@ -318,6 +333,21 @@
   }
  },
  "fr": {
+  "453": {
+   "t": "La Direction nationale israélienne de la cybersécurité accélère les préparatifs pour l'ère post-quantique",
+   "s": "La Direction nationale israélienne de la cybersécurité appelle les organisations à accélérer la transition vers le chiffrement post-quantique, car les progrès de l'IA pourraient accélérer le cassage des systèmes actuels. La menace n'est pas immédiate, mais elle exige une préparation.",
+   "n": "Il s'agit ici d'une publication officielle d'un organisme d'État, et non d'un message frauduleux. Méfiez-vous toutefois si vous recevez ce texte d'une source inconnue : les escrocs peuvent imiter les communications officielles en ajoutant des liens vers des sites de phishing ou en exigeant une action urgente (par exemple suivre un lien pour « mettre à jour votre chiffrement »). Signes de faux : le domaine de l'expéditeur ne correspond pas au domaine officiel gov.il, pièces jointes ou liens demandant des données personnelles, appels à agir immédiatement sans vérification. Le vrai message ne contient aucun lien et ne demande rien au destinataire, sinon de le lire."
+  },
+  "451": {
+   "t": "Le Hamas montre des photos différentes en Israël et dans le monde : comment la propagande utilise vos recherches",
+   "s": "Un podcast de la Direction nationale israélienne de la cybersécurité explique comment le Hamas choisit délibérément des images différentes pour le public israélien et international, tandis que les internautes en quête d'informations aident sans le vouloir à diffuser ces messages. Il aborde aussi la confiance envers les images réelles une fois les faux démasqués.",
+   "n": "Cette fois, l'alerte ne concerne pas un phishing ou une escroquerie classique, mais une manipulation informationnelle et psychologique : le Hamas utilise des visuels différents selon les publics pour façonner les perceptions. Soyez vigilant : en cherchant des nouvelles de la guerre, vous pouvez partager sans le savoir un contenu spécialement sélectionné pour être diffusé. Signes : les mêmes événements présentés différemment dans les fils israéliens et étrangers, des photos émouvantes sans contexte, des appels à partager les images. Après la révélation de faux, la méfiance envers les témoignages authentiques peut aussi grandir — cela fait partie de la manipulation."
+  },
+  "450": {
+   "t": "Direction nationale de la cybersécurité : des escrocs se font passer pour la police et diffusent une application malveillante",
+   "s": "Des escrocs envoient sur WhatsApp des messages au nom de la police annonçant une prétendue amende et, sous la menace de sanctions, poussent à installer une application Android malveillante — pour payer, voir les « preuves » ou contester. Son installation peut entraîner le vol de données personnelles et l'accès à vos comptes.",
+   "n": "Premier signal d'alerte : un avis d'amende arrive par WhatsApp et non par courrier officiel ou via le portail gouvernemental. Les escrocs font pression avec des menaces de sanctions et exigent l'installation d'un fichier APK Android — les services publics officiels ne sont jamais diffusés ainsi. Le lien télécharge l'application en contournant la boutique officielle, tandis que l'emblème de la police et l'usage de votre nom ne font qu'imiter un caractère officiel et ne prouvent rien. Les appâts « payer », « voir les preuves » ou « contester » sont conçus pour vous pousser à installer le logiciel malveillant."
+  },
   "449": {
    "t": "Pas une alerte fraude : un post de podcast avec un cofondateur de NSO",
    "s": "C’est une publication officielle de la Direction nationale de la cybersécurité d’Israël annonçant un podcast avec un cofondateur de NSO, et non une alerte fraude. Il y est question de Pegasus, de la responsabilité liée aux technologies et de la cyberdéfense.",
