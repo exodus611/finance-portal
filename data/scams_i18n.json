@@ -1,6 +1,11 @@
 {
  "_comment": "EN/FR translations for scams.json warnings (t=title, s=summary, n=what to notice), keyed by warning id; todo_en/todo_fr translate what_not_to_do lists keyed by the joined Russian list. scripts/update_scams.py auto-fills missing EN/FR translations with machine translation on every run (existing translations are never overwritten); hand-written translations may replace machine ones later. Coverage guarded by scripts/test_cyber.py.",
  "en": {
+  "455": {
+   "t": "Cyberattack on Israel's water infrastructure: an attempt to disable pumps",
+   "s": "Israel's National Cyber Directorate reports a cyberattack on water infrastructure that attempted to control water levels and sabotage pumps. The head of the Water Authority describes the response, cooperation with the Cyber Directorate and stronger defences.",
+   "n": "This is an official post by Israel's National Cyber Directorate, not a scam message: it comes from a government body with concrete details (Water Authority director-general Yitzhak Lifshitz, the 'At the Decisive Moment' series). The danger is what may follow: fraudsters can exploit real news like this for phishing — fake 'emergency alerts' or 'security updates' in the Directorate's name. Distrust any later messages or calls urging you to follow a link, download an 'urgent update' or share personal data under the pretext of protection from the water-utility cyberattack."
+  },
   "454": {
    "t": "Phishing inside a GOV IL message thread: a fake traffic-fine notice",
    "s": "Israel's National Cyber Directorate warns of a phishing attack: a fake traffic-fine notice demanding payment and threatening extra fines has appeared inside an existing GOV IL message thread. Attackers exploit trust in the familiar thread to steal credit-card details or confirmation codes.",
@@ -338,6 +343,11 @@
   }
  },
  "fr": {
+  "455": {
+   "t": "Cyberattaque contre les infrastructures hydrauliques d'Israël : tentative de sabotage des pompes",
+   "s": "La Direction nationale israélienne de la cybersécurité signale une cyberattaque contre les infrastructures hydrauliques visant à contrôler le niveau de l'eau et à saboter les pompes. Le directeur de l'Autorité de l'eau décrit la riposte, la coopération avec la Direction de la cybersécurité et le renforcement des défenses.",
+   "n": "Il s'agit d'une publication officielle de la Direction nationale de la cybersécurité, et non d'un message frauduleux : elle émane d'un organisme d'État avec des détails concrets (le directeur général de l'Autorité de l'eau, Yitzhak Lifshitz, la série « Au moment décisif »). Le danger est dans la suite : des escrocs peuvent exploiter une vraie nouvelle comme celle-ci pour du phishing — fausses « alertes d'urgence » ou « mises à jour de sécurité » au nom de la Direction. Méfiez-vous de tout message ou appel ultérieur vous pressant de suivre un lien, de télécharger une « mise à jour urgente » ou de communiquer des données personnelles sous prétexte de protection contre la cyberattaque du service des eaux."
+  },
   "454": {
    "t": "Phishing dans un fil de messages GOV IL : un faux avis d'amende routière",
    "s": "La Direction nationale israélienne de la cybersécurité met en garde contre une attaque de phishing : un faux avis d'amende pour infraction routière, exigeant un paiement et menaçant d'amendes supplémentaires, est apparu dans un fil de messages GOV IL existant. Les escrocs exploitent la confiance envers ce fil familier pour voler des données de carte bancaire ou des codes de confirmation.",
