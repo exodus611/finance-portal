@@ -480,6 +480,7 @@ async function fetchLive(){
       const rs = await fetch('https://exodus611.github.io/finance-portal/data/scams.json', { cache: 'no-cache' });
       if (rs.ok){
         const sj = await rs.json();
+        cyberSjCache = sj;
         const cyberEl = document.querySelector('[data-counter="cyber"]');
         if (cyberEl && sj && Array.isArray(sj.warnings)){
           cyberEl.dataset.count = String(sj.warnings.length);
@@ -1226,6 +1227,7 @@ function renderAll(){
   const pensionLink = $('#pensionCalcLink');
   if (pensionLink) pensionLink.href = u('pension-calc.html');
   renderDash(); renderTicker(); renderPayments(); renderChips(); renderScenarios(); renderCalcs(); renderSolutions(); renderCyber();
+  if (cyberSjCache) renderCyberAlert(cyberSjCache);
   renderRateChart(); renderRings();
   renderBadge();
   if (typeof spRender === 'function') spRender();
@@ -1293,6 +1295,7 @@ function cyberMarkRead(ids){
     LS.set('shekelpro_cyber_read', JSON.stringify([...set].slice(-300)));
   } catch (e) {}
 }
+let cyberSjCache = null;
 function renderCyberAlert(sj){
   try {
     const list = ((sj && sj.warnings) || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -1338,9 +1341,10 @@ function renderCyberAlert(sj){
     if (curLang === 'ru') setTitle(shown.title || '');
     else {
       setTitle('');
+      const langAtCall = curLang;
       fetch('https://exodus611.github.io/finance-portal/data/scams_i18n.json', { cache: 'no-cache' })
         .then(r => (r.ok ? r.json() : null))
-        .then(j => { const tr = j && j[curLang] && j[curLang][String(shown.id)]; if (tr && tr.t) setTitle(tr.t); })
+        .then(j => { if (curLang !== langAtCall) return; const tr = j && j[langAtCall] && j[langAtCall][String(shown.id)]; if (tr && tr.t) setTitle(tr.t); })
         .catch(() => {});
     }
     bar.hidden = false;
