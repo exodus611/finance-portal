@@ -1,6 +1,11 @@
 {
  "_comment": "EN/FR translations for scams.json warnings (t=title, s=summary, n=what to notice), keyed by warning id; todo_en/todo_fr translate what_not_to_do lists keyed by the joined Russian list. scripts/update_scams.py auto-fills missing EN/FR translations with machine translation on every run (existing translations are never overwritten); hand-written translations may replace machine ones later. Coverage guarded by scripts/test_cyber.py.",
  "en": {
+  "456": {
+   "t": "Critical vulnerability in ASP.NET: urgent server update",
+   "s": "Israel's National Cyber Directorate warns of a critical vulnerability in ASP.NET (.NET Framework) that allows remote execution of malicious code without authentication. Business owners must urgently check their systems and install the security update.",
+   "n": "This is an official warning, not a scam message. What should raise suspicion is not the warning itself but possible fakes imitating it: attackers may send similar letters or messages with links to phishing sites, posing as the National Cyber Directorate. Signs of a fake: the link leads outside the official cyber.gov.il domain; demands to urgently follow a link and enter credentials; offers to download an 'update' or 'checker tool'; errors in the Hebrew or Russian text; no mention of the specific vulnerability and .NET versions. In the genuine text there are no download links, no password requests, and readers are urged to turn to IT specialists rather than act on their own via a link in a message."
+  },
   "455": {
    "t": "Cyberattack on Israel's water infrastructure: an attempt to disable pumps",
    "s": "Israel's National Cyber Directorate reports a cyberattack on water infrastructure that attempted to control water levels and sabotage pumps. The head of the Water Authority describes the response, cooperation with the Cyber Directorate and stronger defences.",
@@ -343,6 +348,11 @@
   }
  },
  "fr": {
+  "456": {
+   "t": "Vulnérabilité critique dans ASP.NET : mise à jour urgente des serveurs",
+   "s": "La Direction nationale israélienne de la cybersécurité met en garde contre une vulnérabilité critique d'ASP.NET (.NET Framework) permettant l'exécution de code malveillant à distance sans authentification. Les propriétaires d'entreprise doivent vérifier leurs systèmes de toute urgence et installer la mise à jour de sécurité.",
+   "n": "Il s'agit d'un avertissement officiel, et non d'un message frauduleux. Ce qui doit éveiller les soupçons, ce n'est pas l'avertissement lui-même mais ses possibles imitations : des escrocs peuvent envoyer des lettres ou messages similaires avec des liens vers des sites de phishing, en se faisant passer pour la Direction nationale de la cybersécurité. Signes de faux : le lien mène hors du domaine officiel cyber.gov.il ; exigence de suivre d'urgence un lien et de saisir des identifiants ; proposition de télécharger une « mise à jour » ou un « outil de vérification » ; fautes dans le texte hébreu ou russe ; absence de mention de la vulnérabilité précise et des versions de .NET. Le texte authentique ne contient aucun lien de téléchargement, ne demande aucun mot de passe et invite à s'adresser à des spécialistes informatiques plutôt qu'à agir seul via un lien reçu par message."
+  },
   "455": {
    "t": "Cyberattaque contre les infrastructures hydrauliques d'Israël : tentative de sabotage des pompes",
    "s": "La Direction nationale israélienne de la cybersécurité signale une cyberattaque contre les infrastructures hydrauliques visant à contrôler le niveau de l'eau et à saboter les pompes. Le directeur de l'Autorité de l'eau décrit la riposte, la coopération avec la Direction de la cybersécurité et le renforcement des défenses.",

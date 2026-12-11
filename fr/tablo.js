@@ -187,9 +187,9 @@ function render(){
   el('#tb-fx').innerHTML=out;
 
   var off=fx.official&&fx.official.USD;
-  el('#tb-fx-note').innerHTML='Combien de shekels pour une unité de devise. '+
-    (off?'Taux officiel de la Banque d’Israël au '+dshort(fx.official_date)+' : USD '+
-      nf(off,4)+' ₪, EUR '+nf(fx.official.EUR,4)+' ₪. ':'')+EXPL_FR.fx;
+  el('#tb-fx-note').innerHTML='Les cartes ci-dessus affichent le <strong>taux du marché</strong> (combien de shekels pour une unité de devise ; il évolue dans la journée). '+
+    (off?'<strong>Taux officiel de la Banque d’Israël</strong> au '+dshort(fx.official_date)+' : USD '+
+      nf(off,4)+' ₪, EUR '+nf(fx.official.EUR,4)+' ₪. ':'')+EXPL_FR.fx;
 
   // Calculateur d’indexation du loyer
   function renderRentCalc(){

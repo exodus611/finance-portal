@@ -2,22 +2,22 @@
  "meta": {
   "title": "Gasoline price in Israel",
   "subtitle": "What does a liter consist of, what does it look like next to Europe and what moves the price",
-  "updated": "2026-11-05",
-  "updated_human": "November 5, 2026"
+  "updated": "2026-12-01",
+  "updated_human": "1 декабря 2026"
  },
  "price": {
-  "self": 7.85,
+  "self": 7.61,
   "full_add": 0.26,
-  "full": 8.11,
-  "eilat_self": 6.65,
+  "full": 7.87,
+  "eilat_self": 6.45,
   "eilat_full_add": 0.22,
-  "prev": 7.35,
-  "diff": 0.5,
-  "diff_pct": 6.8,
-  "valid_from": "November 5, 2026",
-  "valid_from_iso": "2026-11-05",
-  "valid_from_note": "valid from midnight 5 November",
-  "next_update": "around November 29",
+  "prev": 7.85,
+  "diff": -0.24,
+  "diff_pct": -3.1,
+  "valid_from": "1 декабря 2026",
+  "valid_from_iso": "2026-12-01",
+  "valid_from_note": "действует с полуночи 1 декабря",
+  "next_update": "около 30 декабря",
   "record": 8.27,
   "record_when": "October 2026",
   "unit": "shekel per liter"
@@ -29,21 +29,21 @@
    {
     "name": "The fuel itself",
     "note": "Mediterranean quotes and delivery (CIF)",
-    "val": 2.77,
-    "pct": 36,
+    "val": 2.57,
+    "pct": 34,
     "gov": false
    },
    {
     "name": "Excise tax",
     "note": "blo (בלו) - reduced by emergency decree of the Ministry of Finance",
     "val": 3.23,
-    "pct": 41,
+    "pct": 42,
     "gov": true
    },
    {
     "name": "Value added tax",
     "note": "18 percent (מע\"מ)",
-    "val": 1.2,
+    "val": 1.16,
     "pct": 15,
     "gov": true
    },
@@ -51,13 +51,13 @@
     "name": "Sales and refueling",
     "note": "margin standard in the order of the Ministry of Energy",
     "val": 0.65,
-    "pct": 8,
+    "pct": 9,
     "gov": false
    }
   ],
-  "gov_total": 4.43,
-  "gov_pct": 56,
-  "gov_note": "Of each liter, the state costs 4.43 shekels, which is about 56 percent of the price."
+  "gov_total": 4.39,
+  "gov_pct": 58,
+  "gov_note": "Из каждого литра государству уходит 4,39 шекеля — это около 58 процентов цены."
  },
  "tank": {
   "title": "How much does a tank cost?",
@@ -555,8 +555,8 @@
  ],
  "disclaimer": "Prices for gasoline ninety-five are the maximum prices announced by the Ministry of Energy. European data is given as of the date indicated and converted into shekels at the current exchange rate, so if the exchange rate changes, the numbers in shekels change. Calculations are performed directly on your device, nothing is sent anywhere.",
  "_run": {
-  "last_try": "2026-11-05",
-  "status": "updated: tariff from November 5, 2026",
+  "last_try": "2026-12-01",
+  "status": "обновлено: тариф с 1 декабря 2026",
   "source": "gov.il"
  }
 }

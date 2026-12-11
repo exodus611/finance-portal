@@ -173,8 +173,8 @@ function render(){
   el('#tb-fx').innerHTML=out;
 
   var off=fx.official&&fx.official.USD;
-  el('#tb-fx-note').innerHTML='How many shekels for one unit of currency.'+
-    (off?'Official Bank of Israel exchange rate'+dshort(fx.official_date)+': USD '+
+  el('#tb-fx-note').innerHTML='The cards above show the <strong>market rate</strong> (how many shekels for one unit of currency; it moves during the day). '+
+    (off?'<strong>Official Bank of Israel rate</strong> on '+dshort(fx.official_date)+': USD '+
       nf(off,4)+' ₪, EUR '+nf(fx.official.EUR,4)+' ₪. ':'')+e.fx_ru;
 
   // Калькулятор индексации аренды

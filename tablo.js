@@ -173,8 +173,8 @@ function render(){
   el('#tb-fx').innerHTML=out;
 
   var off=fx.official&&fx.official.USD;
-  el('#tb-fx-note').innerHTML='Сколько шекелей за одну единицу валюты. '+
-    (off?'Официальный курс Банка Израиля на '+dshort(fx.official_date)+': USD '+
+  el('#tb-fx-note').innerHTML='Карточки выше — <strong>рыночный курс</strong> (сколько шекелей за одну единицу валюты, меняется в течение дня). '+
+    (off?'<strong>Официальный курс Банка Израиля</strong> на '+dshort(fx.official_date)+': USD '+
       nf(off,4)+' ₪, EUR '+nf(fx.official.EUR,4)+' ₪. ':'')+e.fx_ru;
 
   // Калькулятор индексации аренды
