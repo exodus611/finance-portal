@@ -345,6 +345,11 @@
    "t": "A real example of a fake website address in an SMS",
    "s": "A documented case: an SMS with a vague “bureaucratic” text and a link to an obviously fake website address.",
    "n": "Look at the address itself: “trsom.xyz” has nothing to do with real government sites (those end in .gov.il), and the “.xyz” ending is almost never used by official Israeli institutions. The name “trsom” is meaningless, and the text is vague — it names no real agency."
+  },
+  "457": {
+   "t": "Israel prepares for the quantum threat: Israel's National Cyber Directorate urges organizations to act now",
+   "s": "Israel's National Cyber Directorate has published a draft plan for preparing the economy for the quantum threat and urges organizations to act now, since attackers may be collecting encrypted data today in order to decrypt it in the future. The plan includes three stages: mapping encryption systems, strengthening existing protections, and gradually transitioning to quantum-resistant methods.",
+   "n": "This is an official informational post, not a fraudulent message: it was published by Israel's National Cyber Directorate and leads to the gov.il domain. What should raise suspicion is not the warning itself but any forgeries of it: if a similar message arrives via a messenger or SMS from an unknown sender, calls for urgently following a link, entering data, or installing software, it is phishing. Signs of forgery: the link address is not gov.il, shortened links, demands for immediate action, requests for passwords or payment data, errors in the Hebrew or Russian text, absence of the official logo and agency details. In this case, the link leads to a PDF document on gov.il, which corresponds to the official source."
   }
  },
  "fr": {
@@ -692,6 +697,11 @@
    "t": "Un exemple réel de fausse adresse de site dans un SMS",
    "s": "Un cas documenté : un SMS au texte « bureaucratique » vague et un lien vers une adresse de site manifestement fausse.",
    "n": "Regardez l'adresse elle-même : « trsom.xyz » n'a rien à voir avec les vrais sites gouvernementaux (qui se terminent en .gov.il), et la terminaison « .xyz » n'est presque jamais utilisée par les institutions officielles israéliennes. Le nom « trsom » n'a aucun sens, et le texte est vague — il ne nomme aucun organisme réel."
+  },
+  "457": {
+   "t": "Israël se prépare à la menace quantique : la Direction nationale israélienne de la cybersécurité appelle les organisations à agir dès maintenant",
+   "s": "La Direction nationale israélienne de la cybersécurité a publié un projet de plan visant à préparer l'économie à la menace quantique et appelle les organisations à agir dès maintenant, car les attaquants peuvent collecter aujourd'hui des données chiffrées afin de les déchiffrer à l'avenir. Le plan comprend trois étapes : cartographier les systèmes de chiffrement, renforcer les protections existantes et passer progressivement à des méthodes résistantes au quantique.",
+   "n": "Il s'agit d'une publication d'information officielle, et non d'un message frauduleux : elle a été publiée par la Direction nationale israélienne de la cybersécurité et renvoie au domaine gov.il. Ce qui doit éveiller la méfiance n'est pas l'avertissement lui-même, mais toute contrefaçon de celui-ci : si un message similaire arrive par messagerie ou par SMS d'un expéditeur inconnu, invite à suivre de toute urgence un lien, à saisir des données ou à installer un programme, il s'agit d'un hameçonnage. Signes de contrefaçon : l'adresse du lien n'est pas gov.il, des liens raccourcis, une exigence d'action immédiate, une demande de mots de passe ou de données de paiement, des erreurs dans le texte en hébreu ou en russe, l'absence du logo officiel et des coordonnées de l'organisme. Dans le cas présent, le lien mène à un document PDF sur gov.il, ce qui correspond à la source officielle."
   }
  },
  "todo_en": {
