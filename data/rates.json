@@ -5,20 +5,20 @@
   "cpi_index": 105.0,
   "cpi_annual_pct": 1.4,
   "fx": {
-    "USD": 3.363,
-    "GBP": 4.2962,
-    "JPY": 0.020861,
-    "EUR": 3.6024,
-    "AUD": 2.1648,
-    "CAD": 2.3294,
-    "DKK": 0.4819,
-    "NOK": 0.3345,
-    "ZAR": 0.1903,
-    "SEK": 0.3177,
-    "CHF": 3.874,
-    "JOD": 4.7433,
+    "USD": 3.321,
+    "GBP": 4.2465,
+    "JPY": 0.020579,
+    "EUR": 3.5607,
+    "AUD": 2.1485,
+    "CAD": 2.3005,
+    "DKK": 0.4763,
+    "NOK": 0.3321,
+    "ZAR": 0.1876,
+    "SEK": 0.315,
+    "CHF": 3.828,
+    "JOD": 4.6843,
     "LBP": 4e-05,
-    "EGP": 0.0621
+    "EGP": 0.0613
   },
   "manual": {
     "avg_mortgage_rate_by_term": {
@@ -33,13 +33,13 @@
     "_checked": "2026-07-24"
   },
   "errors": {},
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "updated_sources_ok": "3/3",
   "_seed_note": "Начальный файл с проверенными значениями на дату создания. Далее обновляется автоматически через GitHub Actions (scripts/update-rates.py), кроме блока manual — его обновлять руками раз в месяц.",
-  "boi_rate_updated": "2026-12-17",
+  "boi_rate_updated": "2026-12-18",
   "cpi_updated": "2026-11",
-  "fx_updated": "2026-12-17",
+  "fx_updated": "2026-12-18",
   "last_interest_date": "2026-08-31T16:00:00Z",
   "derived_from": "data/tablo.json",
-  "tablo_updated": "2026-12-17"
+  "tablo_updated": "2026-12-18"
 }
