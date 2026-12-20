@@ -78,6 +78,7 @@ details p{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
 .pay-date{text-align:right;flex:0 0 auto}
 .pay-date b{font-size:15px;color:var(--green);display:block}
 .pay-date span{font-size:11px;color:var(--muted);font-weight:700}
+@media(max-width:560px){.pay-row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px 12px;align-items:start}.pay-ico{grid-row:1 / 3}.pay-main{min-width:0;word-break:normal;overflow-wrap:normal}.pay-date{grid-column:2;text-align:left;min-width:0}.pay-date span{display:inline-block;margin-right:6px}}
 .est{display:inline-block;font-size:9.5px;font-weight:900;color:#fff;background:var(--gold);border-radius:8px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 .lt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lt-item{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px}
@@ -143,8 +144,9 @@ details.x-item.x-paid,details.x-item.x-cycle,details.x-item.x-due{background:#fa
 <main class="shell">
 
 <section class="card">
-<div class="title"><span class="num">1</span><div><h2>Когда платят <span id="pay-month"></span></h2><p>Точные даты текущего месяца; если дата прошла — показан ближайший следующий месяц</p></div></div>
+<div class="title"><span class="num">1</span><div><h2>Когда платят <span id="pay-month"></span></h2><p>Официальные даты опубликованного месяца. Прошедшие даты отмечены; следующие не рассчитываются автоматически.</p></div></div>
 <div class="note n-info" id="pay-fallback" style="display:none"><b>Не удалось загрузить даты</b>Проверьте расписание на официальном сайте Битуах Леуми: <a href="https://www.btl.gov.il/Pages/BenefitsPaymentDates.aspx" target="_blank" rel="noopener noreferrer">btl.gov.il</a>.</div>
+<div class="note n-warn" id="pay-stale" style="display:none">Данные за прошлый месяц. Актуальные даты уточните на <a href="https://www.btl.gov.il/Pages/BenefitsPaymentDates.aspx">сайте Битуах Леуми</a>.</div>
 <div id="pay-rows"></div>
 </section>
 
@@ -221,19 +223,16 @@ function daysWord(n){ if(n===1) return 'завтра'; var d10=n%10, d100=n%100;
 
 fetch('data/payments.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(p){
   window.__paymentsFull=p;
-  function daysTo(d){ var t=new Date(); t.setHours(0,0,0,0); var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); return Math.round((x-t)/86400000); }
-  function shiftFwd(d){ var dow=d.getDay(); if(dow===6) d.setDate(d.getDate()+2); return d; }
+  function daysTo(d){ var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()), v={}; parts.forEach(function(x){v[x.type]=+x.value;}); return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(v.year,v.month-1,v.day))/86400000); }
   function nextDate(iso){
-    if(!iso) return null;
-    var a=iso.split('-'), y=+a[0], m=+a[1]-1, day=+a[2];
-    var d=new Date(y,m,day);
-    if(daysTo(d)>=0) return {d:d, est:false};
-    var curMonth = p.month_label ? p.month_label.split('-') : null;
-    for(var k=1;k<=24;k++){
-      var n=shiftFwd(new Date(y,m+k,day));
-      if(daysTo(n)>=0) return {d:n, est:true};
-    }
-    return null;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return null;
+    var a=iso.split('-'), d=new Date(+a[0],+a[1]-1,+a[2]);
+    return {d:d, est:false};
+  }
+  var currentMonth = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit'}).formatToParts(new Date());
+  var monthParts={}; currentMonth.forEach(function(x){monthParts[x.type]=x.value;});
+  if(p.month_label !== monthParts.year+'-'+monthParts.month){
+    document.getElementById('pay-stale').style.display='block';
   }
   var ITEMS=[
     {k:'unemployment',  icon:'📋', ru:'Пособие по безработице и гарантия дохода', he:'דמי אבטלה, הבטחת הכנסה'},
@@ -245,12 +244,12 @@ fetch('data/payments.json',{cache:'no-cache'}).then(function(r){return r.ok?r.js
     var r=nextDate(p[it.k]);
     if(!r) return null;
     return {it:it, d:r.d, est:r.est, days:daysTo(r.d)};
-  }).filter(Boolean).sort(function(a,b){ return (a.est?1:0)-(b.est?1:0) || a.d-b.d; });
+  }).filter(Boolean).sort(function(a,b){ return (a.days<0?1:0)-(b.days<0?1:0) || a.d-b.d; });
 
   var box=document.getElementById('pay-rows');
   if(rows.length){
     box.innerHTML = rows.map(function(r){
-      var when = r.days===0 ? '<b style="color:var(--green)">сегодня</b>' : (r.days===1 ? 'завтра' : daysWord(r.days));
+      var when = r.days<0 ? 'дата прошла' : r.days===0 ? '<b style="color:var(--green)">сегодня</b>' : (r.days===1 ? 'завтра' : daysWord(r.days));
       return '<div class="pay-row"><div class="pay-ico">'+r.it.icon+'</div><div class="pay-main"><b>'+r.it.ru+'</b><span class="pay-he">'+r.it.he+'</span></div><div class="pay-date"><b>'+fmtRu(r.d)+'</b><span>'+when+(r.est?'<span class="est">след. месяц</span>':'')+'</span></div></div>';
     }).join('');
     var cur=rows[0];

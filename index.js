@@ -265,8 +265,8 @@ const TABLO = [
     note:{ ru:'Прайм 4,75% · с сентября 2026', fr:'Prime 4,75 % · depuis septembre 2026', en:'Prime 4.75% · since Sep 2026' }, trend:{ ru:'▼ 0,25 п.п.', fr:'▼ 0,25 pts', en:'▼ 0.25 pts' } },
   { icon:'pie', up:false, spark:[3.1,2.9,2.6,2.4,2.2,1.9,1.6,1.4,1.2,1.1],
     name:{ ru:'Инфляция (мадад)', fr:'Inflation (madad)', en:'Inflation (CPI)' },
-    val:{ ru:'1,1<small>%</small>', fr:'1,1<small>%</small>', en:'1.1<small>%</small>' },
-    note:{ ru:'цель 1–3% · октябрь', fr:'cible 1–3 % · octobre', en:'target 1–3% · October' }, trend:{ ru:'▼ 0,1% за мес.', fr:'▼ 0,1 % sur le mois', en:'▼ 0.1% m/m' } },
+    val:{ ru:'1,4<small>%</small>', fr:'1,4<small>%</small>', en:'1.4<small>%</small>' },
+    note:{ ru:'цель 1–3% · ноябрь', fr:'cible 1–3 % · novembre', en:'target 1–3% · November' }, trend:{ ru:'▼ 0,2% за мес.', fr:'▼ 0,2 % sur le mois', en:'▼ 0.2% m/m' } },
   { icon:'dollar', up:false, spark:[3.4,3.38,3.36,3.31,3.3,3.29,3.28,3.326],
     name:{ ru:'USD / ₪', fr:'USD / ₪', en:'USD / ₪' },
     val:{ ru:'3,32<small> ₪</small>', fr:'3,32<small> ₪</small>', en:'3.32<small> ₪</small>' },
@@ -498,9 +498,9 @@ async function fetchLive(){
         const BY_HE = { 'קצבת ילדים': 'children', 'קצבאות ארוכות מועד': 'long_term', 'דמי אבטלה': 'unemployment', 'דמי ביטוח לאומי': 'self_employed' };
         let changed = false;
         PAYMENTS.forEach(p => { const k = BY_HE[p.he]; if (k && pj[k]) { p.exactISO = pj[k]; changed = true; } });
-        if (changed) renderPayments();
+        if (changed) { renderPayments(); renderTicker(); }
       }
-    } catch (e) { /* остаются номинальные дни */ }
+    } catch (e) { /* официальные даты недоступны */ }
     try {
       const rh = await fetch('https://exodus611.github.io/finance-portal/data/rate_history.json', { cache: 'no-cache' });
       if (rh.ok){
@@ -756,10 +756,10 @@ function renderDash(){
 function renderTicker(){
   const el = $('#tickerTrack'); if (!el) return;
   try {
-    const nd = nextMonthly(20);
-    TICKER[8].v = nd.days === 0
-      ? { ru:'сегодня', fr:'aujourd’hui', en:'today' }
-      : { ru: nd.display.slice(0,5), fr: nd.display.slice(0,5), en: nd.display.slice(0,5) };
+    const nd = exactNext(PAYMENTS[0]);
+    TICKER[8].v = nd.iso
+      ? (nd.days === 0 ? { ru:'сегодня', fr:'aujourd’hui', en:'today' } : { ru:nd.display.slice(0,5), fr:nd.display.slice(0,5), en:nd.display.slice(0,5) })
+      : { ru:'уточняется', fr:'à confirmer', en:'to be confirmed' };
   } catch (e) { /* остаётся подпись из снапшота */ }
   const items = TICKER.map(t =>
     `<span class="ticker-item"><span class="tico">${ico(t.icon,14)}</span>${tx(t.n)}: <b>${tx(t.v)}</b>${t.d ? `<span class="${t.cls}">${tx(t.d)}</span>` : ''}</span>`).join('');
@@ -784,28 +784,30 @@ function payBadgeText(days){
 function exactNext(p){
   // Точная официальная дата из data/payments.json важнее номинального дня
   // месяца: Битуах Леуми переносит выплаты с Шаббата (28/11/2026 -> 29/11).
-  if (!p.exactISO) return nextMonthly(p.day);
+  const officialKeys = ['קצבת ילדים', 'קצבאות ארוכות מועד', 'דמי אבטלה', 'דמי ביטוח לאומי'];
+  if (!officialKeys.includes(p.he)) return nextMonthly(p.day);
+  if (!p.exactISO) return {iso:null, display:tx({ru:'Дата уточняется',fr:'Date à confirmer',en:'Date to be confirmed'}), days:null};
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jerusalem', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
   const g = {}; parts.forEach(x => { g[x.type] = +x.value; });
   const todayUTC = Date.UTC(g.year, g.month - 1, g.day);
   const d = p.exactISO.split('-').map(Number);
   const cand = Date.UTC(d[0], d[1] - 1, d[2]);
-  if (cand < todayUTC) return nextMonthly(p.day); // официальная дата прошла, файл ещё не обновился
+  if (cand < todayUTC) return {iso:null, display:tx({ru:'Следующая дата уточняется',fr:'Prochaine date à confirmer',en:'Next date to be confirmed'}), days:null};
   const pad = n => String(n).padStart(2, '0');
   return { iso: p.exactISO, display: pad(d[2]) + '.' + pad(d[1]) + '.' + d[0], days: Math.round((cand - todayUTC) / 86400000) };
 }
 function renderPayments(){
   const el = $('#payGrid'); if (!el) return;
-  PAY_RENDERED = PAYMENTS.map(p => Object.assign({}, p, exactNext(p))).sort((a, b) => a.days - b.days);
+  PAY_RENDERED = PAYMENTS.map(p => Object.assign({}, p, exactNext(p))).sort((a, b) => (a.days ?? Infinity) - (b.days ?? Infinity));
   el.innerHTML = PAY_RENDERED.map((p,i) => `
     <div class="pay-card reveal${p.days === 0 ? ' is-today' : ''}">
-      <div class="pay-top"><span class="pay-emoji">${ico(p.icon, 24)}</span><span class="pay-badge ${p.days === 0 ? 'badge-today' : 'badge-soon'}">${tx(payBadgeText(p.days))}</span></div>
+      <div class="pay-top"><span class="pay-emoji">${ico(p.icon, 24)}</span><span class="pay-badge ${p.days === 0 ? 'badge-today' : 'badge-soon'}">${p.days === null ? tx({ru:'нет даты',fr:'à confirmer',en:'unconfirmed'}) : tx(payBadgeText(p.days))}</span></div>
       <div class="pay-name">${tx(p.name)}<span class="he"> ${p.he}</span></div>
       <div class="pay-date">${ico('calendar',14)} <b>${p.display}</b></div>
       <div class="pay-what">${tx(p.what)}</div>
       <div class="pay-actions">
         <a class="btn btn-ghost" href="${p.url}">${L('btn_details')}</a>
-        <button class="btn btn-gold" data-rem="${i}">${ico('bell',15)} ${L('btn_remind')}</button>
+        ${p.iso ? `<button class="btn btn-gold" data-rem="${i}">${ico('bell',15)} ${L('btn_remind')}</button>` : ''}
       </div>
     </div>`).join('');
   el.onclick = e => {
