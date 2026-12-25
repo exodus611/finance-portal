@@ -380,6 +380,11 @@
    "t": "Israel's National Cyber Directorate warns of a wave of cyberattacks on organizations",
    "s": "Israel's National Cyber Directorate reports a cyber incident at the Innovation Authority and warns of a global wave of attacks on organizations holding sensitive data. Organizations are advised to increase vigilance, apply security updates, tighten access controls, and strengthen monitoring.",
    "n": "This is an official warning, not a fraudulent message. Be alert to the appearance of fake emails or messages referring to this incident: attackers may impersonate Israel's National Cyber Directorate or the Innovation Authority, demand that you urgently update your data, click a link, install a \"security tool,\" or provide passwords/codes. Signs of forgery: an unofficial sender domain, pressure and urgency, a request to click a link or open an attachment, a demand to enter credentials, a promise of a \"security check\" via a form. The genuine directorate does not ask for passwords and does not ask you to follow links from such notifications; information should be verified only on official gov.il resources."
+  },
+  "465": {
+   "t": "Israelis reminded of data access risks when using the Muse AI assistant",
+   "s": "Israel's National Cyber Directorate warns users of the Muse AI assistant that permissions granted to it for data access remain in place even after a task is completed, and publishes 10 tips for safe use.",
+   "n": "This is not a report of a specific phishing attack but an official warning about the risks of excessive permissions. What should raise concern is that the AI assistant is given access to email, calendar and purchases for one-off tasks, while the permissions are not revoked — the data remains accessible even after the work is finished. Signs of forgery do not apply here: the link leads to the official Instagram account of Israel's National Cyber Directorate, and the post itself calls for reviewing and limiting the permissions granted."
   }
  },
  "fr": {
@@ -762,6 +767,11 @@
    "t": "La Direction nationale israélienne de la cybersécurité met en garde contre une vague de cyberattaques visant des organisations",
    "s": "La Direction nationale israélienne de la cybersécurité signale un incident cybernétique à l'Autorité de l'innovation et met en garde contre une vague mondiale d'attaques visant des organisations détenant des données confidentielles. Il est recommandé aux organisations de renforcer leur vigilance, d'appliquer les mises à jour de sécurité, de resserrer le contrôle des accès et de renforcer la surveillance.",
    "n": "Il s'agit d'un avertissement officiel, et non d'un message frauduleux. Il faut se méfier de l'apparition de faux courriels ou messages faisant référence à cet incident : des attaquants peuvent se faire passer pour la Direction nationale israélienne de la cybersécurité ou pour l'Autorité de l'innovation, exiger une mise à jour urgente de vos données, vous demander de cliquer sur un lien, d'installer un « outil de protection » ou de communiquer des mots de passe/codes. Signes de falsification : domaine d'expéditeur non officiel, pression et urgence, demande de cliquer sur un lien ou d'ouvrir une pièce jointe, exigence de saisir des identifiants, promesse de « vérification de sécurité » via un formulaire. La véritable direction ne demande pas de mots de passe et ne vous invite pas à suivre les liens de telles notifications ; les informations doivent être vérifiées uniquement sur les ressources officielles gov.il."
+  },
+  "465": {
+   "t": "Les Israéliens rappelés aux risques d'accès aux données lors de l'utilisation de l'assistant IA « Muse »",
+   "s": "La Direction nationale israélienne de la cybersécurité avertit les utilisateurs de l'assistant IA « Muse » que les autorisations d'accès aux données qui lui sont accordées restent en vigueur même après l'exécution d'une tâche, et publie 10 conseils pour une utilisation sûre.",
+   "n": "Il ne s'agit pas d'un signalement d'une attaque de phishing spécifique, mais d'un avertissement officiel sur les risques liés à des autorisations excessives. Ce qui doit alerter, c'est que l'assistant IA se voit accorder l'accès aux e-mails, à l'agenda et aux achats pour des tâches ponctuelles, sans que les autorisations soient révoquées — les données restent accessibles même après la fin du travail. Les signes de falsification ne s'appliquent pas ici : le lien mène au compte Instagram officiel de la Direction nationale israélienne de la cybersécurité, et la publication elle-même invite à vérifier et à limiter les autorisations accordées."
   }
  },
  "todo_en": {
