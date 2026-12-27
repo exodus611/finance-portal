@@ -385,6 +385,11 @@
    "t": "Israelis reminded of data access risks when using the Muse AI assistant",
    "s": "Israel's National Cyber Directorate warns users of the Muse AI assistant that permissions granted to it for data access remain in place even after a task is completed, and publishes 10 tips for safe use.",
    "n": "This is not a report of a specific phishing attack but an official warning about the risks of excessive permissions. What should raise concern is that the AI assistant is given access to email, calendar and purchases for one-off tasks, while the permissions are not revoked — the data remains accessible even after the work is finished. Signs of forgery do not apply here: the link leads to the official Instagram account of Israel's National Cyber Directorate, and the post itself calls for reviewing and limiting the permissions granted."
+  },
+  "466": {
+   "t": "Israel's National Cyber Directorate: don't ask \"Muse\" to summarize this video — 10 tips for safe use",
+   "s": "Israel's National Cyber Directorate publishes a short video with 10 tips on using the \"Muse\" service safely and protecting your privacy. The post explicitly warns not to trust the AI assistant \"Muse\" to summarize this clip.",
+   "n": "The very suggestion to \"summarize the video via Muse\" should raise suspicion: an AI assistant may distort or omit key privacy warnings, and attackers may slip you a fake \"summary\" with a link to a phishing site or a fake app. Signs of a fake: the link does not lead to the agency's official domain, you are asked to install an app or enter account details, and the \"tips\" arrive in a private message or in comments rather than in the official post. It is also suspicious if, instead of watching the original, you are offered a ready-made text from \"Muse\" — this is a way to steer you away from the primary source and substitute the content."
   }
  },
  "fr": {
@@ -772,6 +777,11 @@
    "t": "Les Israéliens rappelés aux risques d'accès aux données lors de l'utilisation de l'assistant IA « Muse »",
    "s": "La Direction nationale israélienne de la cybersécurité avertit les utilisateurs de l'assistant IA « Muse » que les autorisations d'accès aux données qui lui sont accordées restent en vigueur même après l'exécution d'une tâche, et publie 10 conseils pour une utilisation sûre.",
    "n": "Il ne s'agit pas d'un signalement d'une attaque de phishing spécifique, mais d'un avertissement officiel sur les risques liés à des autorisations excessives. Ce qui doit alerter, c'est que l'assistant IA se voit accorder l'accès aux e-mails, à l'agenda et aux achats pour des tâches ponctuelles, sans que les autorisations soient révoquées — les données restent accessibles même après la fin du travail. Les signes de falsification ne s'appliquent pas ici : le lien mène au compte Instagram officiel de la Direction nationale israélienne de la cybersécurité, et la publication elle-même invite à vérifier et à limiter les autorisations accordées."
+  },
+  "466": {
+   "t": "La Direction nationale israélienne de la cybersécurité : ne demandez pas à « Muse » de résumer cette vidéo — 10 conseils pour une utilisation sécurisée",
+   "s": "La Direction nationale israélienne de la cybersécurité publie une courte vidéo contenant 10 conseils pour utiliser le service « Muse » en toute sécurité et protéger sa vie privée. La publication met explicitement en garde contre le fait de confier le résumé de cette vidéo à l'assistant IA « Muse ».",
+   "n": "La simple proposition de « résumer la vidéo via Muse » doit éveiller les soupçons : un assistant IA peut déformer ou omettre des avertissements essentiels sur la confidentialité, et des attaquants peuvent vous glisser un faux « résumé » avec un lien vers un site d'hameçonnage ou une fausse application. Signes de falsification : le lien ne mène pas au domaine officiel de l'organisme, on vous demande d'installer une application ou de saisir les données de votre compte, et les « conseils » arrivent en message privé ou en commentaire plutôt que dans la publication officielle. Il est également suspect que, au lieu de regarder l'original, on vous propose un texte tout prêt de « Muse » — c'est un moyen de vous détourner de la source première et de substituer le contenu."
   }
  },
  "todo_en": {
