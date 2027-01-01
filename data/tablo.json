@@ -184,10 +184,10 @@
     "apartment_type": "3-комнатная квартира"
   },
   "fuel": {
-    "price_95": 7.61,
-    "prev_price": 7.85,
+    "price_95": 7.77,
+    "prev_price": 7.61,
     "full_service_extra": 0.26,
-    "period": "2026-12",
+    "period": "2027-01",
     "name_ru": "Бензин 95, самообслуживание"
   }
 }
